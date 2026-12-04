@@ -4,6 +4,10 @@
 .vscode/launch.json
 .vscode/ipch
 docs/
+scripts/
+*.docx
+*.pptx
+*.xlsx
 parking_log.txt
 parking_database.json
 data/*.txt
