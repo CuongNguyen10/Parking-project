@@ -3,9 +3,9 @@
 // Co the ghi de bang bien moi truong NODERED_UI_USER / NODERED_UI_PASS_HASH trong Docker.
 
 const uiUser = process.env.NODERED_UI_USER || "admin";
-const uiPassHash = process.env.NODERED_UI_PASS_HASH || "$2b$08$4wiR9/4FssxJyJCeUJSWQ.4LHrBYhzIAwRJbnk24duDldGGPJ0vVC";
+const uiPassHash = process.env.NODERED_UI_PASS_HASH || "$2y$08$boU.BT0O8Q11gUTDa84G5u4rzAy4EILBhEwnYEE2GMA06m/rfhw9C";
 const adminUser = process.env.NODERED_ADMIN_USER || "admin";
-const adminPassHash = process.env.NODERED_ADMIN_PASS_HASH || "$2b$08$4wiR9/4FssxJyJCeUJSWQ.4LHrBYhzIAwRJbnk24duDldGGPJ0vVC";
+const adminPassHash = process.env.NODERED_ADMIN_PASS_HASH || "$2y$08$boU.BT0O8Q11gUTDa84G5u4rzAy4EILBhEwnYEE2GMA06m/rfhw9C";
 
 module.exports = {
     flowFile: "flows.json",

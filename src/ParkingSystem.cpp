@@ -14,9 +14,9 @@ ParkingSystem::ParkingSystem(uint8_t lcdAddr, int buzzerPin)
 }
 
 void ParkingSystem::begin() {
-    ledcSetup(BUZZER_LEDC_CH, BUZZER_FREQ_HZ, 8);
-    ledcAttachPin(_buzzerPin, BUZZER_LEDC_CH);
-    ledcWriteTone(BUZZER_LEDC_CH, 0);
+    ledcAttachChannel(_buzzerPin, BUZZER_FREQ_HZ, 8, BUZZER_LEDC_CH);
+    
+    ledcWriteTone(_buzzerPin, 0);
 
     Wire.begin(PIN_I2C_SDA, PIN_I2C_SCL);
     _lcd.init();
@@ -37,12 +37,12 @@ void ParkingSystem::update() {
 
     if (_beepLeft > 0 && (long)(now - _beepAt) >= 0) {
         if (_beepOn) {
-            ledcWriteTone(BUZZER_LEDC_CH, 0);
+            ledcWriteTone(_buzzerPin, 0);
             _beepOn = false;
             _beepLeft--;
             _beepAt = now + _beepOffMs;
         } else {
-            ledcWriteTone(BUZZER_LEDC_CH, BUZZER_FREQ_HZ);
+            ledcWriteTone(_buzzerPin, BUZZER_FREQ_HZ);
             _beepOn = true;
             _beepAt = now + _beepOnMs;
         }
@@ -55,7 +55,7 @@ void ParkingSystem::beep(int count, int onMs, int offMs) {
     _beepOffMs = offMs;
     _beepOn    = false;
     _beepAt    = millis();
-    ledcWriteTone(BUZZER_LEDC_CH, 0);
+    ledcWriteTone(_buzzerPin, 0);
 }
 
 // ---------------------------------------------------------------------------
